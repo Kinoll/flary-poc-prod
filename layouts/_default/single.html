@@ -36,7 +36,7 @@
 
     {{ partial "article-image.html" . }}
 
-    <div class="article-content">
+    <div class="article-content">{{ with .Params.uwaga_redakcji }}<aside class="editor-note"><p class="editor-note__label">Uwaga od redakcji</p><p class="editor-note__text">{{ . }}</p></aside>{{ end }}
         {{ partial "polish-orphans.html" .Content }}
     </div>
     {{ if eq .Section "artykuly" }}

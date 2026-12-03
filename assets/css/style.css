@@ -2021,3 +2021,25 @@ main {
         color: black;
     }
 }
+
+/* Demo field "Uwaga od redakcji" (front matter uwaga_redakcji,
+   layouts/_default/single.html): a box above the article body, only when
+   the field is set. Theme tokens only (light and dark theme). */
+.editor-note {
+    margin: 0 0 var(--space-6);
+    padding: var(--space-4) var(--space-5);
+    border: 2px solid var(--accent);
+    background: var(--surface);
+    color: var(--text);
+}
+
+.editor-note__label {
+    margin: 0 0 var(--space-2);
+    font-weight: 700;
+    color: var(--accent-text);
+}
+
+.editor-note__text {
+    margin: 0;
+    white-space: pre-line;
+}

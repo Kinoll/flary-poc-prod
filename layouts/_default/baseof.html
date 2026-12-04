@@ -1,4 +1,5 @@
 {{- partialCached "check-no-test-content.html" . "check-no-test-content" -}}
+{{- partialCached "decap-config.html" . "decap-config" -}}
 {{- $displayTitle := .Title -}}
 {{- if .IsSection -}}{{- with index .Site.Params.sectionTitles .Section -}}{{- $displayTitle = . -}}{{- end -}}{{- end -}}
 <!DOCTYPE html>

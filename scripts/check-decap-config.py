@@ -17,7 +17,8 @@ with an exponent (1e3), `<<` - so the comparison means the same for Decap.
 Quote such values.
 
 Needs PyYAML (python3-yaml); no network fallback. Exit codes: 0 ok,
-1 mismatch, 2 usage or setup (PyYAML missing, params.decap incomplete).
+1 mismatch, 2 usage or setup (PyYAML missing, params.decap incomplete,
+<public dir> without index.html).
 """
 
 import argparse
@@ -113,6 +114,10 @@ def main():
     except ImportError:
         print("✗ PyYAML is missing (python3 -c 'import yaml' fails): install python3-yaml"
               " or pip install pyyaml; the Decap config was NOT checked", file=sys.stderr)
+        return 2
+    if not os.path.isfile(os.path.join(args.public, "index.html")):
+        print(f"✗ {args.public}: no index.html - not a Hugo build; nothing was checked",
+              file=sys.stderr)
         return 2
     generated_path = os.path.join(args.public, "config.yml")
     if args.environment in ("preview", "preview-test"):

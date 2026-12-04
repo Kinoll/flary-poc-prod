@@ -54,6 +54,7 @@ test-links:
 	cd tests/reference-integrity && go test -count=1 -v .
 
 test-decap-config:
+	python3 -m unittest tests/test_check_decap_config.py
 	hugo --gc --minify --quiet --cleanDestinationDir --baseURL https://magazynflary.pl/ -d tmp/decap-production
 	python3 scripts/check-decap-config.py tmp/decap-production --environment production
 	HUGO_ENVIRONMENT=test hugo --gc --minify --quiet --cleanDestinationDir --baseURL https://example.github.io/test/ -d tmp/decap-test

@@ -48,8 +48,8 @@ Osłony (build kończy się błędem):
 - tożsamość produkcji (`magazynflary/prod` albo jej site DecapBridge,
   dowolna wielkość liter) poza magazynflary.pl i poza lokalnym `hugo server`;
 - w `test` brak któregoś z pięciu ustawień albo `content_dir`/`media_folder`
-  (po normalizacji) poza `content-test`/`assets-test`. Zastępczy `site_id` (`PLACEHOLDER…`) daje
-  tylko ostrzeżenie (logowanie nie działa).
+  (po normalizacji) poza `content-test`/`assets-test`. `site_id` musi być identyfikatorem
+  site'u DecapBridge (UUID).
 
 `<base href>` panelu ustawia mały skrypt na początku `static/admin/index.html`:
 katalog przed końcowym `admin/` w adresie strony, zawsze ścieżka w tej samej

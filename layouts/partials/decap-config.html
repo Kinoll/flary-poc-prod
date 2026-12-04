@@ -16,8 +16,7 @@
      site, any letter case) is published only when baseURL's host is
      magazynflary.pl, or by a local hugo server in development;
   g3 a production build must have baseURL host magazynflary.pl;
-  g4 in test all five overrides are required (a placeholder site_id only
-     warns until stage 4); content_dir and media_folder, normalised, must be
+  g4 in test all five overrides are required, site_id a UUID; content_dir and media_folder, normalised, must be
      content-test[/...] and assets-test[/...] - the normalised value is
      what gets published.
   preview (branch previews on the VPS) publishes no config.yml.
@@ -67,8 +66,8 @@
   {{- with $p.site_id -}}
     {{- $s.SetInMap "backend" "auth_endpoint" (printf "/sites/%s/pkce" .) -}}
     {{- $s.SetInMap "backend" "auth_token_endpoint" (printf "/sites/%s/token" .) -}}
-    {{- if strings.Contains . "PLACEHOLDER" -}}
-      {{- warnf "decap-config: DecapBridge site id is a placeholder (%s): CMS login will not work until it is set in params.decap.site_id" . -}}
+    {{- if not (findRE `^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$` .) -}}
+      {{- errorf "decap-config: params.decap.site_id %q is not a DecapBridge site id (a UUID)" . -}}
     {{- end -}}
   {{- end -}}
 

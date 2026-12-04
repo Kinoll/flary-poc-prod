@@ -58,6 +58,8 @@ test-decap-config:
 	python3 scripts/check-decap-config.py tmp/decap-production --environment production
 	HUGO_ENVIRONMENT=test hugo --gc --minify --quiet --baseURL https://example.github.io/test/ -d tmp/decap-test
 	python3 scripts/check-decap-config.py tmp/decap-test --environment test
+	HUGO_ENVIRONMENT=preview-test hugo --gc --minify --quiet --baseURL https://example.invalid/galaz/prod/x/ -d tmp/decap-preview-test
+	python3 scripts/check-decap-config.py tmp/decap-preview-test --environment preview-test
 
 test-sync:
 	python3 -m unittest tests/test_sync_test_site.py

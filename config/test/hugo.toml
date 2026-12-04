@@ -28,3 +28,14 @@ target = "assets"
 
 [params.newsletter]
 url = ""
+
+# Decap CMS of the test site (layouts/partials/decap-config.html merges these
+# over assets/decap/config.yml). PoC copy: Kinoll/flary-poc-test.
+[params.decap]
+repo = "Kinoll/flary-poc-test"
+# PLACEHOLDER: the third DecapBridge site is created in stage 4; until then
+# the test build warns and CMS login on the test site does not work.
+site_id = "PLACEHOLDER-decapbridge-site-id"
+site_url = "https://kinoll.github.io/flary-poc-test"
+media_folder = "assets-test/images/uploads"
+content_dir = "content-test"

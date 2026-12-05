@@ -15,9 +15,9 @@
        borders) with --on-accent text on it; --accent-text for text on the
        page background, darker in the light theme for contrast (5.2:1);
        --focus for focus outlines (at least 3:1). */
-    --accent: #e58c23;
-    --accent-dark: lab(56.78% 29.64 64.71);
-    --accent-text: lab(45% 32 62);
+    --accent: #2a9d8f;
+    --accent-dark: #21867a;
+    --accent-text: #1d6f66;
     --focus: var(--accent-text);
     /* Header: light in the light theme, black in the dark one; the logo is
        inline SVG (partials/site-logo.html), so its subtitle and outline

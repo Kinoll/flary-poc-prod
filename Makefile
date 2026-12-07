@@ -1,4 +1,4 @@
-.PHONY: help test test-phase1 test-server test-cms test-decap-config test-sync test-links test-production validate-ready hugo hugo-cms cms build hugo-build purge-css clean backstop-ref backstop-test backstop-approve
+.PHONY: help test test-phase1 test-server test-cms test-decap-config test-links test-production validate-ready hugo hugo-cms cms build hugo-build purge-css clean backstop-ref backstop-test backstop-approve
 
 help:
 	@echo "Dostępne komendy:"
@@ -12,7 +12,6 @@ help:
 	@echo "  make test-cms         - Uruchom testy Decap CMS"
 	@echo "  make test-links       - Uruchom testy integralności odnośników"
 	@echo "  make test-decap-config - Konfiguracja CMS z Hugo (production i test)"
-	@echo "  make test-sync        - Testy skryptu scripts/sync-test-site"
 	@echo "  make test-production  - Test buildu produkcyjnego"
 	@echo "  make validate-ready   - Sprawdź czy projekt gotowy do GitHub Pages"
 	@echo "  make backstop-ref     - Zrzuty referencyjne (przed zmianami)"
@@ -38,7 +37,7 @@ hugo-build:
 purge-css:
 	npx purgecss --config purgecss.config.js
 
-test: test-phase1 test-server test-cms test-sync test-links
+test: test-phase1 test-server test-cms test-links
 
 test-phase1:
 	@./tests/test-phase1.sh
@@ -61,9 +60,6 @@ test-decap-config:
 	python3 scripts/check-decap-config.py tmp/decap-test --environment test
 	HUGO_ENVIRONMENT=preview-test hugo --gc --minify --quiet --cleanDestinationDir --baseURL https://example.invalid/galaz/prod/x/ -d tmp/decap-preview-test
 	python3 scripts/check-decap-config.py tmp/decap-preview-test --environment preview-test
-
-test-sync:
-	python3 -m unittest tests/test_sync_test_site.py
 
 test-production:
 	@./scripts/test-production-build.sh

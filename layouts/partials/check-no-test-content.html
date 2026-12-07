@@ -1,7 +1,8 @@
 {{- /*
   A production build must never contain a page from content-test/ (the test
-  articles, mounted only in environment test: config/test/hugo.toml, together
-  with assets-test/). If one gets in - e.g. those mounts reach production -
+  articles, mounted only in environments test and preview-test:
+  config/test/hugo.toml, config/preview-test/hugo.toml, together with
+  assets-test/). If one gets in - e.g. those mounts reach production -
   the build fails here and the deploy stops. Outputs nothing.
   Called once per build from baseof.html (partialCached with a fixed key).
 */ -}}
@@ -10,7 +11,7 @@
     {{- range .Pages -}}{{- /* every kind */ -}}
       {{- with .File -}}
         {{- if strings.Contains (replace .Filename "\\" "/") "/content-test/" -}}
-          {{- errorf "test content in a production build: %s (content-test/ is for the Hugo environment test only)" .Filename -}}
+          {{- errorf "test content in a production build: %s (content-test/ is for the Hugo environments test and preview-test only)" .Filename -}}
         {{- end -}}
       {{- end -}}
     {{- end -}}

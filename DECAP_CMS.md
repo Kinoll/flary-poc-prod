@@ -52,16 +52,12 @@ Osłony (build kończy się błędem):
   (po normalizacji) poza `content-test`/`assets-test`. `site_id` musi być identyfikatorem
   site'u DecapBridge (UUID).
 
-Strona testowa to kopia gałęzi tego repozytorium (domyślnie `master`) w
-osobnym repozytorium ze zmienną `HUGO_ENVIRONMENT=test`. Kopiuje ją
-`scripts/sync-test-site` (bez `--push` tylko pokazuje plan; repozytoria
-wyłącznie z listy w skrypcie). Zmiany zrobione testowym CMS-em w
-`content-test/` i `assets-test/` skrypt każe najpierw przenieść pull
-requestem (podaje polecenia); inne zmiany i szkice `cms/*` na stronie
-testowej wymagają `--discard` / `--discard-drafts` (stary master trafia
-wtedy do pliku `~/sync-test-site-<sha>.bundle`, a skrypt wypisuje polecenia,
-które go przywracają). Opis i kody wyjścia:
-`scripts/sync-test-site --help` i nagłówek skryptu.
+Strona testowa to repozytorium-piaskownica `Kinoll/flary-poc-test` ze zmienną
+`HUGO_ENVIRONMENT=test`. Buduje gałąź tego repozytorium wpisaną w jego pliku
+`source-ref`, akcją `.github/actions/site-build` z tej gałęzi, a
+`content-test/` i `assets-test/` zasiewa z niej do siebie (tam pisze testowy
+CMS). Kiedy treści testowe się odświeżają:
+[README piaskownicy](https://github.com/Kinoll/flary-poc-test#readme).
 
 `<base href>` panelu ustawia mały skrypt na początku `static/admin/index.html`:
 katalog przed końcowym `admin/` w adresie strony, zawsze ścieżka w tej samej

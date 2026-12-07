@@ -28,3 +28,13 @@ target = "assets"
 
 [params.newsletter]
 url = ""
+
+# Decap CMS of the test site (layouts/partials/decap-config.html merges these
+# over assets/decap/config.yml). PoC copy: Kinoll/flary-poc-test.
+[params.decap]
+repo = "Kinoll/flary-poc-test"
+# The test site's own DecapBridge site (login: /flary-poc-test/admin/).
+site_id = "62a84f3d-0f1f-4b79-9426-6cc61fa70dd6"
+site_url = "https://kinoll.github.io/flary-poc-test"
+media_folder = "assets-test/images/uploads"
+content_dir = "content-test"

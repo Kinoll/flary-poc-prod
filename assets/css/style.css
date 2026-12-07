@@ -2021,3 +2021,24 @@ main {
         color: black;
     }
 }
+
+/* Shortcode "ramka" (layouts/shortcodes/ramka.html): a bordered box in the
+   article text. Theme tokens only, so it follows the light and dark theme. */
+.ramka {
+    margin: var(--space-6) 0;
+    padding: var(--space-4) var(--space-5);
+    border: 2px solid var(--accent);
+    border-left-width: 6px;
+    background: var(--surface);
+    color: var(--text);
+}
+
+.ramka__tytul {
+    margin: 0 0 var(--space-2);
+    font-weight: 700;
+    color: var(--accent-text);
+}
+
+.ramka > :last-child {
+    margin-bottom: 0;
+}

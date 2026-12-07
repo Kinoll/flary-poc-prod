@@ -1,0 +1,8 @@
+{{- /* Ramka: a bordered box in the article text, e.g. a side note.
+       {{< ramka tytul="Na marginesie" >}}Markdown inside.{{< /ramka >}} */ -}}
+<aside class="ramka">
+{{- with .Get "tytul" }}
+    <p class="ramka__tytul">{{ . }}</p>
+{{- end }}
+    {{ .Inner | .Page.RenderString (dict "display" "block") }}
+</aside>

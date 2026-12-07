@@ -2021,3 +2021,10 @@ main {
         color: black;
     }
 }
+
+/* Branch preview (preview/tytuly-wersaliki): titles in capitals. */
+.post-card__title,
+.article-title {
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
